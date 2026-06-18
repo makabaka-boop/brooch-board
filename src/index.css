@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #0F1626;
+}
+
+body {
+  margin: 0;
+  color: #F4ECD8;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(217, 119, 87, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(228, 179, 99, 0.14), transparent 50%),
+    radial-gradient(circle at 70% 95%, rgba(127, 183, 163, 0.12), transparent 55%),
+    linear-gradient(180deg, #0F1626 0%, #1F2A44 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #D97757;
+  color: #F4ECD8;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 236, 216, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 236, 216, 0.28);
+}
+
+@layer components {
+  .stitch-divider {
+    height: 1px;
+    background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px);
+    color: rgba(244, 236, 216, 0.32);
+  }
+
+  .paper-card {
+    background:
+      linear-gradient(180deg, #FBF6E7 0%, #F4ECD8 100%);
+    color: #1F2A44;
+    box-shadow:
+      0 1px 0 rgba(15, 22, 38, 0.06),
+      0 8px 24px -12px rgba(15, 22, 38, 0.45);
+    border: 1px solid rgba(15, 22, 38, 0.06);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium tracking-wide uppercase;
+    border-radius: 3px;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-all duration-150 select-none;
+    border-radius: 4px;
+  }
+  .btn-primary {
+    @apply btn bg-clay text-cream-50 hover:bg-clay-dark active:translate-y-[1px];
+    box-shadow: 0 1px 0 rgba(15, 22, 38, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .btn-ghost {
+    @apply btn text-cream-100 hover:bg-white/5;
+  }
+  .btn-outline {
+    @apply btn text-cream-100 border border-cream-100/20 hover:border-clay hover:text-clay;
+  }
+  .btn-paper {
+    @apply btn bg-cream-100 text-ink-900 hover:bg-cream-50;
+    box-shadow: 0 1px 0 rgba(15, 22, 38, 0.18);
+  }
+
+  .input-field {
+    @apply w-full bg-ink-950/60 border border-cream-100/15 text-cream-50 placeholder-cream-300/40 px-3 py-2 text-sm outline-none transition-colors;
+    border-radius: 4px;
+  }
+  .input-field:focus {
+    @apply border-clay;
+    box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.2);
+  }
+
+  .label-floating {
+    @apply block text-[11px] uppercase tracking-[0.18em] text-cream-300/70 mb-1.5 font-medium;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-medium;
+    border-radius: 999px;
+  }
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
